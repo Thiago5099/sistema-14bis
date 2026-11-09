@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Tela: Aula registrada com sucesso  (app diario)
+   Fonte do design: Figma "14bis" > frame "Registrar Precença - 9"
+   (bloco "Aula registrada com sucesso!")
+   Todas as classes começam com "ar-" para não colidir com o CSS global.
+   ========================================================================== */
+
+.ar-page {
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 64px;
+  background: #fff;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.ar-page *,
+.ar-page *::before,
+.ar-page *::after { box-sizing: border-box; }
+
+.ar-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 438px;
+}
+
+.ar-titulo {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.75px;
+  text-align: center;
+  color: #111827;
+}
+
+.ar-texto {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #374151;
+}
+
+/* ---------- Resumo da aula ---------- */
+.ar-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 21px;
+  background: #f4f6fa;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+}
+
+.ar-resumo__titulo {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ar-resumo__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.ar-resumo__linha {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ar-resumo__linha dt { grid-column: 1 / span 4; color: #334155; }
+.ar-resumo__linha dd { grid-column: 5 / span 8; margin: 0; color: #0f172a; }
+
+.ar-resumo__linha--conteudo { padding-top: 2px; }
+.ar-resumo__linha--conteudo dd { line-height: 22.75px; color: #1e293b; }
+
+/* ---------- Contadores ---------- */
+.ar-contadores {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 48px;
+}
+
+.ar-contador {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 17px;
+  background: #fff;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.ar-contador__linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ar-contador__linha img { display: block; }
+
+.ar-contador__valor {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ar-contador__rotulo {
+  padding-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #334155;
+}
+
+/* ---------- Botão ---------- */
+.ar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  background: #1e3c2f;
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.ar-btn img { display: block; flex-shrink: 0; }
+.ar-btn:hover { background: #163025; }
+.ar-btn:focus-visible { outline: 3px solid #5b8c66; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .ar-page { padding: 32px 16px 48px; }
+  .ar-titulo { font-size: 26px; line-height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-btn { transition: none; }
+}
