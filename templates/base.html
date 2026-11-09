@@ -1,0 +1,89 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sistema{% endblock %} · 14 Bis</title>
+  <style>
+    /* PROVISÓRIO: layout base até a equipe criar o definitivo.
+       Mantenha os blocos: title, extra_css, content e extra_js. */
+    :root { --base-topo-altura: 122px; }
+
+    [hidden] { display: none !important; }
+
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #fff; }
+
+    /* ---------- Cabeçalho (menu + logo) ---------- */
+    .base-topo { position: relative; z-index: 110; display: flex; align-items: center; gap: 56px; height: var(--base-topo-altura); padding: 0 50px; box-sizing: border-box; border-bottom: 1px solid #000; background: #fff; }
+    .base-menu-btn { padding: 0; border: 0; background: none; color: #000; cursor: pointer; line-height: 0; }
+    .base-menu-btn:focus-visible { outline: 3px solid #5b8c66; outline-offset: 4px; }
+    .base-logo { height: 62px; width: auto; display: block; }
+
+    /* Três risquinhos que viram um X quando o menu abre */
+    .base-barra { transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
+    .base-menu-btn[aria-expanded="true"] .base-barra--1 { transform: translateY(8.5px) rotate(45deg); }
+    .base-menu-btn[aria-expanded="true"] .base-barra--2 { opacity: 0; transform: scaleX(0); }
+    .base-menu-btn[aria-expanded="true"] .base-barra--3 { transform: translateY(-8.5px) rotate(-45deg); }
+
+    /* ---------- Fundo escurecido ---------- */
+    .base-overlay { position: fixed; top: var(--base-topo-altura); right: 0; bottom: 0; left: 0; z-index: 90; background: rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+    .base-overlay.base-aberto { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+
+    /* ---------- Menu lateral (desliza da esquerda) ---------- */
+    .base-menu { position: fixed; top: var(--base-topo-altura); bottom: 0; left: 0; z-index: 100; width: 280px; max-width: 85vw; padding: 24px; box-sizing: border-box; overflow-y: auto; background: #fff; box-shadow: 4px 0 24px rgba(0, 0, 0, .15); transform: translateX(-100%); visibility: hidden; transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s; }
+    .base-menu.base-aberto { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+    .base-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .base-menu a { display: block; padding: 12px 14px; border-radius: 8px; color: #141d38; font-weight: 500; text-decoration: none; transition: background-color .15s ease; }
+    .base-menu a:hover { background: #ebeff8; }
+    .base-menu a:focus-visible { outline: 3px solid #5b8c66; outline-offset: -2px; }
+
+    /* Links aparecem um depois do outro */
+    .base-menu li { opacity: 0; transform: translateX(-14px); transition: opacity .2s ease, transform .2s ease; }
+    .base-menu.base-aberto li { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(.12s + var(--i, 0) * .06s); }
+
+    /* ---------- Mensagens ---------- */
+    .base-msg { margin: 0; padding: 12px 32px; font-size: 14px; font-weight: 600; }
+    .base-msg.success { background: #e3f5ec; color: #1e3c2f; }
+    .base-msg.error { background: #fbe8e9; color: #8a2f25; }
+
+    @media (max-width: 640px) {
+      :root { --base-topo-altura: 80px; }
+      .base-topo { gap: 24px; padding: 0 20px; }
+      .base-logo { height: 44px; }
+    }
+
+    /* Quem desativou animações no sistema não vê movimento */
+    @media (prefers-reduced-motion: reduce) {
+      .base-barra, .base-overlay, .base-menu, .base-menu li, .base-menu a { transition: none !important; }
+      .base-menu li { transform: none; }
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="base-topo">
+    <button type="button" class="base-menu-btn" id="base-menu-btn"
+            aria-label="Abrir menu" aria-expanded="false" aria-controls="base-menu">
+      <svg width="43" height="43" viewBox="0 0 43 43" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path class="base-barra base-barra--1" d="M7 13h29"/>
+        <path class="base-barra base-barra--2" d="M7 21.5h29"/>
+        <path class="base-barra base-barra--3" d="M7 30h29"/>
+      </svg>
+    </button>
+    <img class="base-logo" src="{% static 'img/Base/logo-14bis.svg' %}" alt="14 Bis">
+  </header>
+
+  <div class="base-overlay" id="base-overlay"></div>
+  {# Menu lateral: sidebar_professor.html por padrão. Telas do administrador #}
+  {# trocam o bloco "sidebar" para incluir sidebar_admin.html. #}
+  {% block sidebar %}{% include "includes/sidebar_professor.html" %}{% endblock %}
+
+  {% include "includes/mensagens.html" %}
+
+  {% block content %}{% endblock %}
+
+  <script src="{% static 'js/Menu.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

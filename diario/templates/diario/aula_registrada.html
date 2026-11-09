@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Aula registrada{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/AulaRegistrada.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="ar-page">
+  <div class="ar-conteudo">
+    <h1 class="ar-titulo">Aula registrada com sucesso!</h1>
+    <p class="ar-texto">O registro da aula foi salvo no sistema.</p>
+
+    <section class="ar-resumo" aria-labelledby="ar-resumo-titulo">
+      <h2 id="ar-resumo-titulo" class="ar-resumo__titulo">Resumo da aula</h2>
+      <dl class="ar-resumo__lista">
+        <div class="ar-resumo__linha">
+          <dt>Curso:</dt>
+          <dd>{{ aula.curso }}</dd>
+        </div>
+        <div class="ar-resumo__linha">
+          <dt>Disciplina:</dt>
+          <dd>{{ aula.disciplina }}</dd>
+        </div>
+        <div class="ar-resumo__linha">
+          <dt>Turma:</dt>
+          <dd>{{ aula.turma }}</dd>
+        </div>
+        <div class="ar-resumo__linha">
+          <dt>Data:</dt>
+          <dd>{{ aula.data|date:"d/m/Y" }}</dd>
+        </div>
+        <div class="ar-resumo__linha ar-resumo__linha--conteudo">
+          <dt>Conteúdo:</dt>
+          <dd>{{ aula.conteudo|linebreaksbr }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="ar-contadores">
+      <div class="ar-contador">
+        <div class="ar-contador__linha">
+          <img src="{% static 'img/RegistrarPresenca/icone-usuario-verde.svg' %}" alt="" width="24" height="24">
+          <span class="ar-contador__valor">{{ presentes }}</span>
+        </div>
+        <span class="ar-contador__rotulo">Presentes</span>
+      </div>
+      <div class="ar-contador">
+        <div class="ar-contador__linha">
+          <img src="{% static 'img/RegistrarPresenca/icone-usuario-vermelho.svg' %}" alt="" width="24" height="24">
+          <span class="ar-contador__valor">{{ faltas }}</span>
+        </div>
+        <span class="ar-contador__rotulo">Faltas</span>
+      </div>
+    </div>
+
+    <a class="ar-btn" href="{{ url_inicio }}">
+      Voltar ao Início
+      <img src="{% static 'img/RegistrarPresenca/icone-check-botao.svg' %}" alt="" width="16" height="16">
+    </a>
+  </div>
+</main>
+{% endblock %}

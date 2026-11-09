@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Registrar presença dos alunos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/RegistrarPresenca.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="rp-page">
+  <section class="rp-card">
+    <form id="rp-form" method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="rp-card__corpo">
+        <header class="rp-cabecalho">
+          <h1 class="rp-titulo">Registrar presença dos alunos</h1>
+          <p class="rp-subtitulo">Marque a presença dos alunos</p>
+        </header>
+
+        <div class="rp-tabela-wrap" role="region" aria-label="Lista de alunos" tabindex="0">
+          <table class="rp-tabela">
+            <caption class="rp-sr-only">Situação de presença de cada aluno</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rp-col-matricula">Matrícula</th>
+                <th scope="col" class="rp-col-nome">Nome do Aluno</th>
+                <th scope="col" class="rp-col-situacao">Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for l in linhas %}
+              <tr>
+                <td class="rp-col-matricula">{{ l.matricula }}</td>
+                <td class="rp-col-nome">{{ l.nome }}</td>
+                <td class="rp-col-situacao">
+                  <div class="rp-situacao" role="radiogroup" aria-label="Situação de {{ l.nome }}">
+                    <label class="rp-opcao rp-opcao--presente">
+                      <input type="radio" name="status_{{ l.id }}" value="presente"{% if l.status == "presente" %} checked{% endif %}>
+                      <span class="rp-opcao__bolinha" aria-hidden="true">
+                        <img src="{% static 'img/RegistrarPresenca/icone-check-presente.svg' %}" alt="" width="16" height="16">
+                      </span>
+                      <span class="rp-opcao__texto">Presente</span>
+                    </label>
+                    <label class="rp-opcao rp-opcao--falta">
+                      <input type="radio" name="status_{{ l.id }}" value="falta"{% if l.status == "falta" %} checked{% endif %}>
+                      <span class="rp-opcao__bolinha" aria-hidden="true">
+                        <img src="{% static 'img/RegistrarPresenca/icone-x-falta.svg' %}" alt="" width="14" height="14">
+                      </span>
+                      <span class="rp-opcao__texto">Falta</span>
+                    </label>
+                  </div>
+                  {% if l.erro %}<p class="rp-erro" role="alert">{{ l.erro }}</p>{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <a class="rp-btn rp-btn--voltar" href="{{ url_voltar }}">
+          <img src="{% static 'img/RegistrarPresenca/icone-seta-voltar.svg' %}" alt="" width="16" height="16">
+          Voltar
+        </a>
+      </div>
+
+      <footer class="rp-rodape">
+        <button type="submit" class="rp-btn rp-btn--primario">
+          Salvar Registro
+          <img src="{% static 'img/RegistrarPresenca/icone-check-botao.svg' %}" alt="" width="16" height="16">
+        </button>
+      </footer>
+    </form>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/RegistrarPresenca.js' %}" defer></script>
+{% endblock %}
