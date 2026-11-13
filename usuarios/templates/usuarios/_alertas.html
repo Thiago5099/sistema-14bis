@@ -1,0 +1,7 @@
+{# Mostra erros do formulário (non_field_errors) e mensagens do django.contrib.messages #}
+{% if form.non_field_errors %}{% for erro in form.non_field_errors %}
+<div class="auth-alert" role="alert">{{ erro }}</div>
+{% endfor %}{% endif %}
+{% if messages %}{% for mensagem in messages %}
+<div class="auth-alert" role="alert">{{ mensagem }}</div>
+{% endfor %}{% endif %}
