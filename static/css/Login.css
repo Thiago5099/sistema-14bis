@@ -1,0 +1,189 @@
+/* =========================================================
+   Portal 14 Bis – telas de acesso (Login, Recuperar senha, Nova senha)
+   Base: Bootstrap 5.3 + ajustes do layout do Figma
+   ========================================================= */
+
+:root {
+  --c-bg: #1d3723;
+  --c-btn: #274938;
+  --c-modal-btn: #1e442c;
+  --c-border: #cbd5e1;
+  --c-placeholder: #94a3b8;
+  --c-muted: #64748b;
+  --c-icon: #475569;
+  --c-link: #0000ee;
+  --c-tagline: #ced7dc;
+  --c-success-bg: #d7f7e4;
+  --c-success: #24b064;
+  --c-modal-title: #113521;
+  --c-modal-text: #334155;
+}
+
+/* ---------- Base ---------- */
+body.auth-page {
+  background: var(--c-bg);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* 1114px => duas colunas de 557px, como no frame de 1440px do Figma */
+.auth-container { max-width: 1114px; }
+.auth-row { min-height: 100vh; min-height: 100dvh; }
+
+/* ---------- Coluna da marca ---------- */
+.brand-logo { width: 100%; max-width: 357px; height: auto; }
+.brand-name {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 1.75rem 0 0;
+}
+.brand-tagline {
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--c-tagline);
+  margin: .85rem 0 0;
+}
+
+/* ---------- Coluna do formulário ---------- */
+.auth-panel { width: 100%; max-width: 426px; margin-inline: auto; }
+.auth-title { font-size: 1.75rem; font-weight: 600; line-height: 1.2; margin: 0; }
+.auth-subtitle { font-size: 1.375rem; font-weight: 600; line-height: 1.2; margin: .15rem 0 0; }
+
+.auth-card {
+  background: #fff;
+  color: #000;
+  border-radius: 36px;
+  padding: 1.75rem 2rem 2rem;
+  margin-top: 1.4rem;
+  text-align: left;
+}
+.auth-card-title { font-size: 1.125rem; font-weight: 600; margin: 0 0 .45rem; }
+.auth-card-hint { font-size: .8125rem; font-weight: 600; color: var(--c-muted); margin: 0 0 .75rem; }
+
+/* ---------- Campos ---------- */
+.field-group { margin-bottom: 1.25rem; }
+.field-label { display: block; font-size: .875rem; font-weight: 600; color: #000; margin-bottom: .4rem; }
+.field-label--lg { font-size: 1.125rem; margin-bottom: .9rem; }
+
+.input-icon { position: relative; }
+.input-icon .form-control {
+  height: 49px;
+  padding: 0 1rem 0 2.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #0f172a;
+  background-image: none;
+  box-shadow: none;
+}
+.input-icon .form-control::placeholder { color: var(--c-placeholder); opacity: 1; }
+.input-icon .form-control:focus {
+  border-color: var(--c-btn);
+  box-shadow: 0 0 0 .2rem rgba(39, 73, 56, .18);
+}
+.input-icon .form-control.has-toggle { padding-right: 3rem; }
+
+/* ícone à esquerda */
+.input-icon .field-icon {
+  position: absolute; left: 14px; top: 24.5px; transform: translateY(-50%);
+  width: 20px; height: 20px; color: var(--c-icon); pointer-events: none;
+}
+/* botão olho (mostrar/ocultar senha) */
+.toggle-senha {
+  position: absolute; right: 8px; top: 24.5px; transform: translateY(-50%);
+  width: 36px; height: 36px; padding: 0; border: 0; background: transparent;
+  color: var(--c-icon); border-radius: 8px; display: grid; place-items: center;
+}
+.toggle-senha:focus-visible { outline: 2px solid var(--c-btn); outline-offset: 1px; }
+.toggle-senha .icon { width: 20px; height: 20px; }
+
+/* validação: mantém o visual do Figma, só sinaliza o erro */
+.was-validated .input-icon .form-control:valid { border-color: var(--c-border); background-image: none; }
+.was-validated .input-icon .form-control:invalid,
+.input-icon .form-control.is-invalid { border-color: #dc3545; background-image: none; }
+.input-icon .invalid-feedback { font-size: .8125rem; margin-top: .3rem; }
+
+.link-esqueci {
+  display: inline-block; margin-top: .4rem;
+  font-size: .8125rem; font-weight: 600; color: var(--c-link); text-decoration: none;
+}
+
+/* ---------- Alerta de erro vindo do servidor ---------- */
+.auth-alert {
+  background: #fdecec; color: #b42318; border-radius: 8px;
+  padding: .6rem .85rem; margin: 0 0 1rem;
+  font-size: .8125rem; font-weight: 600;
+}
+
+/* ---------- Botões ---------- */
+.btn-auth {
+  display: block; width: 100%; height: 49px;
+  background: var(--c-btn); border: 0; border-radius: 8px;
+  color: #fff; font-size: .875rem; font-weight: 600;
+}
+.btn-auth:hover, .btn-auth:focus, .btn-auth:active { background: var(--c-btn); color: #fff; }
+.btn-auth:focus-visible { box-shadow: 0 0 0 .2rem rgba(39, 73, 56, .35); }
+.btn-auth--spaced { margin-top: 2rem; }
+
+/* ---------- Modal de sucesso ---------- */
+.modal { --bs-modal-width: 430px; }
+.modal-backdrop { --bs-backdrop-opacity: 0; } /* no Figma o fundo não escurece */
+.success-modal {
+  position: relative;
+  border: 0; border-radius: 36px;
+  padding: 2.25rem 2.25rem 2.25rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .28);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.modal-close {
+  position: absolute; top: 14px; right: 18px;
+  width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
+  color: var(--c-muted); display: grid; place-items: center; border-radius: 8px;
+}
+.modal-close:focus-visible { outline: 2px solid var(--c-btn); }
+.modal-close .icon { width: 18px; height: 18px; }
+
+.success-icon {
+  width: 104px; height: 104px; margin: .25rem auto 1.1rem;
+  border-radius: 50%; background: var(--c-success-bg); color: var(--c-success);
+  display: grid; place-items: center;
+}
+.success-icon .icon { width: 40px; height: 40px; }
+.success-title { font-size: 1.625rem; font-weight: 800; color: var(--c-modal-title); margin: 0 0 .75rem; }
+.success-text { font-size: .875rem; line-height: 1.6; color: var(--c-modal-text); margin: 0 0 1.5rem; }
+.btn-modal {
+  height: 52px; border-radius: 16px; background: var(--c-modal-btn);
+  font-size: 1rem; box-shadow: 0 4px 8px rgba(0, 0, 0, .25);
+}
+.btn-modal:hover, .btn-modal:focus, .btn-modal:active { background: var(--c-modal-btn); }
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 991.98px) {
+  .auth-row { align-content: center; padding-block: 2rem; }
+  .brand-logo { max-width: 200px; }
+  .brand-name { font-size: 1.375rem; margin-top: 1rem; }
+  .brand-tagline { font-size: 1rem; margin-top: .5rem; }
+  .auth-title { font-size: 1.5rem; }
+  .auth-subtitle { font-size: 1.125rem; }
+  .auth-card { border-radius: 28px; padding: 1.5rem 1.25rem 1.5rem; margin-top: 1.1rem; }
+  .field-label--lg { font-size: 1rem; margin-bottom: .6rem; }
+  .field-group { margin-bottom: 1rem; }
+  .success-modal { border-radius: 28px; padding: 2rem 1.5rem 1.5rem; }
+  .success-icon { width: 88px; height: 88px; }
+  .success-icon .icon { width: 34px; height: 34px; }
+  .success-title { font-size: 1.375rem; }
+}
+
+/* ---------- Ícones (SVG como máscara; herdam a cor via currentColor) ---------- */
+.icon { display: inline-block; width: 20px; height: 20px; background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.icon-user { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); }
+.icon-lock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E"); }
+.icon-eye { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.icon-eye-off { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.88 9.88a3 3 0 1 0 4.24 4.24'/%3E%3Cpath d='M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68'/%3E%3Cpath d='M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61'/%3E%3Cline x1='2' x2='22' y1='2' y2='22'/%3E%3C/svg%3E"); }
+.icon-check { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.icon-close { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E"); }
+

@@ -1,0 +1,51 @@
+{% extends 'base_login.html' %}
+{# Campos esperados no POST: username, email. Contexto: email_enviado=True abre o modal de sucesso. #}
+{% block title %}Esqueci a senha – Portal 14 Bis{% endblock %}
+
+{% block conteudo %}
+<form id="formEsqueci" class="auth-card needs-validation" method="post" novalidate>
+  {% csrf_token %}
+  {% include 'usuarios/_alertas.html' %}
+
+  <div class="field-group">
+    <label for="usuario" class="field-label field-label--lg">Digite seu Usuário</label>
+    <div class="input-icon">
+      <span class="icon icon-user field-icon" aria-hidden="true"></span>
+      <input type="text" id="usuario" name="username" class="form-control"
+             placeholder="Digite seu usuário" autocomplete="username"
+             value="{{ request.POST.username|default:'' }}" required>
+      <div class="invalid-feedback">Informe seu usuário.</div>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label for="email" class="field-label field-label--lg">Digite seu Email</label>
+    <div class="input-icon">
+      <span class="icon icon-user field-icon" aria-hidden="true"></span>
+      <input type="email" id="email" name="email" class="form-control"
+             placeholder="Digite seu email" autocomplete="email"
+             value="{{ request.POST.email|default:'' }}" required>
+      <div class="invalid-feedback">Informe um e-mail válido.</div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-auth">Enviar</button>
+</form>
+{% endblock %}
+
+{% block modais %}
+<div class="modal fade" id="modalEmailEnviado" tabindex="-1" aria-labelledby="tituloEmailEnviado"
+     aria-hidden="true" data-limpar-form="#formEsqueci"{% if email_enviado %} data-abrir{% endif %}>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content success-modal text-center">
+      <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Fechar">
+        <span class="icon icon-close" aria-hidden="true"></span>
+      </button>
+      <div class="success-icon"><span class="icon icon-check" aria-hidden="true"></span></div>
+      <h2 class="success-title" id="tituloEmailEnviado">E-mail enviado!</h2>
+      <p class="success-text">Enviamos um link de acesso para o seu e-mail. Verifique sua caixa de entrada (e a pasta de spam, caso não encontre).</p>
+      <button type="button" class="btn-auth btn-modal" data-bs-dismiss="modal">Ok</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
