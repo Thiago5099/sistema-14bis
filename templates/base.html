@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Sistema{% endblock %} · 14 Bis</title>
+  {# Fonte Inter: carregada aqui uma vez para todas as telas. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* PROVISÓRIO: layout base até a equipe criar o definitivo.
        Mantenha os blocos: title, extra_css, content e extra_js. */
@@ -18,12 +22,13 @@
     .base-menu-btn { padding: 0; border: 0; background: none; color: #000; cursor: pointer; line-height: 0; }
     .base-menu-btn:focus-visible { outline: 3px solid #5b8c66; outline-offset: 4px; }
     .base-logo { height: 62px; width: auto; display: block; }
+    .base-menu-btn svg { overflow: visible; }
 
     /* Três risquinhos que viram um X quando o menu abre */
     .base-barra { transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
-    .base-menu-btn[aria-expanded="true"] .base-barra--1 { transform: translateY(8.5px) rotate(45deg); }
+    .base-menu-btn[aria-expanded="true"] .base-barra--1 { transform: translateY(12px) rotate(45deg) scaleX(.7); }
     .base-menu-btn[aria-expanded="true"] .base-barra--2 { opacity: 0; transform: scaleX(0); }
-    .base-menu-btn[aria-expanded="true"] .base-barra--3 { transform: translateY(-8.5px) rotate(-45deg); }
+    .base-menu-btn[aria-expanded="true"] .base-barra--3 { transform: translateY(-12px) rotate(-45deg) scaleX(.7); }
 
     /* ---------- Fundo escurecido ---------- */
     .base-overlay { position: fixed; top: var(--base-topo-altura); right: 0; bottom: 0; left: 0; z-index: 90; background: rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
@@ -64,11 +69,11 @@
   <header class="base-topo">
     <button type="button" class="base-menu-btn" id="base-menu-btn"
             aria-label="Abrir menu" aria-expanded="false" aria-controls="base-menu">
-      <svg width="43" height="43" viewBox="0 0 43 43" aria-hidden="true" focusable="false"
-           fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-        <path class="base-barra base-barra--1" d="M7 13h29"/>
-        <path class="base-barra base-barra--2" d="M7 21.5h29"/>
-        <path class="base-barra base-barra--3" d="M7 30h29"/>
+      <svg width="43" height="28" viewBox="0 0 43 28" aria-hidden="true" focusable="false"
+           fill="currentColor">
+        <rect class="base-barra base-barra--1" y="0" width="43" height="4"/>
+        <rect class="base-barra base-barra--2" y="12" width="43" height="4"/>
+        <rect class="base-barra base-barra--3" y="24" width="43" height="4"/>
       </svg>
     </button>
     <img class="base-logo" src="{% static 'img/Base/logo-14bis.svg' %}" alt="14 Bis">
