@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 BIS - Histórico de Aulas</title>
+  
+  <!-- Bootstrap 4.6 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Fonte Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS do Projeto na estrutura oficial static/css/ -->
+  <link rel="stylesheet" href="{% static 'css/HistoricoAulas.css' %}">
+</head>
+<body>
+
+  <!-- Barra Superior (Header) -->
+  <header class="topbar">
+    <div class="container-fluid d-flex align-items-center px-4">
+      <button class="btn-menu mr-4" type="button" aria-label="Menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="logo-14bis">
+        <span class="logo-num">14</span><span class="logo-text">BIS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal com Rolagem Lateral Acessível -->
+  <main class="main-content container-fluid px-4 py-4">
+    <div class="content-wrapper">
+      
+      <!-- Título e Subtítulo -->
+      <div class="page-header mb-4">
+        <h1 class="page-title">Histórico de Aulas</h1>
+        <p class="page-subtitle">Consulte todas as aulas que você já registrou.</p>
+      </div>
+
+      <!-- Formulário de Filtros com Pesquisa Dinâmica -->
+      <form id="formFiltros" class="filter-section mb-4" autocomplete="off">
+        <div class="row">
+          
+          <!-- Curso (Campo Livre + Lista Dinâmica) -->
+          <div class="col-12 col-md-4 mb-3">
+            <label for="filtroCurso" class="form-label">Curso</label>
+            <div class="combo-wrapper" data-field="curso" data-default="Todos">
+              <input 
+                type="text" 
+                id="filtroCurso" 
+                class="form-control custom-input-14bis combo-input" 
+                value="Todos" 
+                aria-label="Filtrar por Curso"
+              >
+              <i class="bi bi-chevron-down combo-arrow"></i>
+              <ul class="combo-dropdown" id="listaCurso"></ul>
+            </div>
+          </div>
+
+          <!-- Disciplina (Campo Livre + Lista Dinâmica) -->
+          <div class="col-12 col-md-4 mb-3">
+            <label for="filtroDisciplina" class="form-label">Disciplina</label>
+            <div class="combo-wrapper" data-field="disciplina" data-default="Todas">
+              <input 
+                type="text" 
+                id="filtroDisciplina" 
+                class="form-control custom-input-14bis combo-input" 
+                value="Todas" 
+                aria-label="Filtrar por Disciplina"
+              >
+              <i class="bi bi-chevron-down combo-arrow"></i>
+              <ul class="combo-dropdown" id="listaDisciplina"></ul>
+            </div>
+          </div>
+
+          <!-- Turma (Campo Livre + Lista Dinâmica) -->
+          <div class="col-12 col-md-4 mb-3">
+            <label for="filtroTurma" class="form-label">Turma</label>
+            <div class="combo-wrapper" data-field="turma" data-default="Todas">
+              <input 
+                type="text" 
+                id="filtroTurma" 
+                class="form-control custom-input-14bis combo-input" 
+                value="Todas" 
+                aria-label="Filtrar por Turma"
+              >
+              <i class="bi bi-chevron-down combo-arrow"></i>
+              <ul class="combo-dropdown" id="listaTurma"></ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row align-items-end">
+          <!-- Data inicial -->
+          <div class="col-12 col-md-4 mb-3">
+            <label for="dataInicial" class="form-label">Data inicial</label>
+            <input type="date" id="dataInicial" class="form-control custom-input-14bis">
+          </div>
+
+          <!-- Data final -->
+          <div class="col-12 col-md-4 mb-3">
+            <label for="dataFinal" class="form-label">Data final</label>
+            <input type="date" id="dataFinal" class="form-control custom-input-14bis">
+          </div>
+
+          <!-- Botões Buscar e Limpar -->
+          <div class="col-12 col-md-4 mb-3 d-flex">
+            <button type="submit" class="btn btn-buscar flex-grow-1 mr-2">
+              <i class="bi bi-search mr-2"></i> Buscar
+            </button>
+            <button type="button" id="btnLimpar" class="btn btn-limpar" title="Resetar todos os filtros">
+              <i class="bi bi-arrow-counterclockwise mr-1"></i> Limpar
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Tabela de Histórico -->
+      <div class="table-card">
+        <div class="table-responsive custom-scrollbar">
+          <table class="table table-historico mb-0">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Data</th>
+                <th scope="col">Curso</th>
+                <th scope="col">Disciplina</th>
+                <th scope="col">Turma</th>
+                <th scope="col">Conteúdo Ministrado</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCorpo">
+              <!-- Preenchido via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rodapé da Tabela e Paginação -->
+      <div class="pagination-footer d-flex flex-column flex-sm-row justify-content-between align-items-center mt-4">
+        <span id="contadorRegistros" class="records-info mb-2 mb-sm-0"></span>
+        
+        <nav aria-label="Navegação de página">
+          <ul id="paginacaoContainer" class="pagination pagination-14bis mb-0">
+            <!-- Botões gerados dinamicamente via JavaScript -->
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts na estrutura oficial static/js/ -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/HistoricoAulas.js' %}"></script>
+</body>
+</html>
