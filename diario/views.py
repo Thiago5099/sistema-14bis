@@ -1,3 +1,6 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def historico(request):
+    # Procura o arquivo em diario/templates/diario/historico.html
+    return render(request, 'diario/historico.html')
