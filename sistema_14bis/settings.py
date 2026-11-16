@@ -222,6 +222,9 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
+# Tipo padrão do id (chave primária) de todas as tabelas
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 # ---------------------------------------------------------------------
 # LOGIN
 # ---------------------------------------------------------------------
