@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+    Tela de registro de aulas do Sistema 14 Bis.
+
+    Permite registrar uma aula e vinculá-la a uma ou
+    várias turmas.
+
+    Funcionalidades:
+    - Selecionar o curso da aula.
+    - Selecionar a disciplina ministrada.
+    - Vincular uma ou várias turmas à mesma aula.
+    - Informar a data da aula.
+    - Descrever o conteúdo ministrado.
+
+    O arquivo RegistrarAula.js permite adicionar e remover
+    campos de seleção de turmas dinamicamente e limita o ano
+    da data da aula a 4 dígitos.
+
+    Os selects adicionais utilizam o mesmo name="turmas",
+    permitindo enviar várias turmas no mesmo formulário.
+
+    Integração com o Django:
+    - cursos: opções de cursos disponíveis.
+    - disciplinas: opções de disciplinas disponíveis.
+    - turmas: opções de turmas disponíveis.
+
+    As opções atuais são provisórias e estão definidas no HTML.
+{% endcomment %}
+
+{% block title %}Registrar Aula{% endblock %}
+
+{% block extra_css %}
+    {# Estilos compartilhados pelas telas de formulário (a fonte Inter vem do base.html). #}
+    <link rel="stylesheet" href="{% static 'css/Formulario.css' %}">
+    <link rel="stylesheet" href="{% static 'css/RegistrarAula.css' %}">
+{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Registrar Aula</h1>
+        <p class="subtitle">
+            Selecione o curso, turma e a disciplina da aula que será registrada.
+        </p>
+
+        <form action="" method="POST">
+
+            {# Proteção CSRF necessária para o envio do formulário pelo Django. #}
+            {% csrf_token %}
+
+            {# Seleção do curso ao qual a aula está relacionada. #}
+            <div class="form-group">
+                <label for="curso">
+                    Curso <span class="required">*</span>
+                </label>
+
+                {# Opções provisórias até a integração com os dados do Django. #}
+                <select id="curso" name="curso" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="1">Piloto Privado</option>
+                    <option value="2">Comissário de Voo</option>
+                </select>
+            </div>
+
+            {# Seleção da disciplina ministrada durante a aula. #}
+            <div class="form-group">
+                <label for="disciplina">
+                    Disciplina <span class="required">*</span>
+                </label>
+
+                {# Opções provisórias até a integração com os dados do Django. #}
+                <select id="disciplina" name="disciplina" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="1">Navegação Aérea</option>
+                    <option value="2">Meteorologia</option>
+                </select>
+            </div>
+
+            {% comment %}
+                Seleção das turmas que participarão da aula.
+                O primeiro select serve como modelo para os campos adicionais
+                criados pelo RegistrarAula.js.
+            {% endcomment %}
+            <div class="form-group">
+
+                <label for="turma-1">
+                    Turma <span class="required">*</span>
+                </label>
+
+                <div id="lista-turmas">
+
+                    {# Opções provisórias até a integração com os dados do Django. #}
+                    <select id="turma-1" name="turmas" required>
+                        <option value="" disabled selected>Selecione</option>
+                        <option value="1">Turma 1</option>
+                        <option value="2">Turma 2</option>
+                        <option value="3">Turma 3</option>
+                        <option value="4">Turma 4</option>
+                    </select>
+
+                </div>
+
+                {# Adiciona outro campo de seleção de turma. #}
+                <button
+                    type="button"
+                    id="adicionar-turma"
+                    class="btn-add"
+                >
+                    + Adicionar outra turma
+                </button>
+
+            </div>
+
+            {% comment %}
+                Data em que a aula foi realizada.
+                O limite máximo impede a seleção de datas futuras.
+                O limite mínimo impede anos incompletos, como 0002.
+            {% endcomment %}
+            <div class="form-group">
+
+                <label for="data-aula">
+                    Data da Aula <span class="required">*</span>
+                </label>
+
+                <input
+                    type="date"
+                    id="data-aula"
+                    name="data_aula"
+                    min="2000-01-01"
+                    max="{% now 'Y-m-d' %}"
+                    required
+                >
+
+            </div>
+
+            {# Descrição do conteúdo ministrado durante a aula. #}
+            <div class="form-group">
+
+                <label for="conteudo">
+                    Conteúdo Ministrado <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="conteudo"
+                    name="conteudo"
+                    required
+                >
+
+            </div>
+
+            {# Ações disponíveis para o formulário. #}
+            <div class="button-group">
+
+                <button type="button" class="btn btn-cancel">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-submit">
+                    Salvar Aula
+                </button>
+
+            </div>
+
+        </form>
+    </main>
+{% endblock %}
+
+{% block extra_js %}
+    {# Carrega o JavaScript responsável pelas funcionalidades desta tela. #}
+    <script src="{% static 'js/RegistrarAula.js' %}" defer></script>
+{% endblock %}

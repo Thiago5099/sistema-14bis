@@ -76,3 +76,17 @@ def aula_registrada(request):
         "url_inicio": _url_inicio(),
     }
     return render(request, "diario/aula_registrada.html", contexto)
+
+
+# @login_required
+@require_http_methods(["GET"])
+def registrar_aula(request):
+    """Tela Registrar Aula (por enquanto só exibe o template)."""
+    return render(request, "diario/registrar_aula.html")
+
+
+# @login_required
+@require_http_methods(["GET"])
+def historico(request):
+    """Tela Histórico de Aulas (por enquanto só exibe o template)."""
+    return render(request, "diario/historico.html")
