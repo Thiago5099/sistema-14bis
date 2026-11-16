@@ -3,6 +3,10 @@ from django.shortcuts import redirect, render
 from django.urls import NoReverseMatch, reverse
 from django.views.decorators.http import require_http_methods
 
+
+def historico(request):
+    # Procura o arquivo em diario/templates/diario/historico.html
+    return render(request, 'diario/historico.html')
 from . import services
 
 # from django.contrib.auth.decorators import login_required

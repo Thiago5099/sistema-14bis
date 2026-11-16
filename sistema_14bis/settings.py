@@ -211,6 +211,9 @@ STATIC_URL = 'static/'
 # Pasta static/ da raiz, onde guardamos css/, js/ e img/
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+# Pasta static/ da raiz, onde guardamos css/, js/ e img/
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
 
 # ---------------------------------------------------------------------
 # E-MAIL

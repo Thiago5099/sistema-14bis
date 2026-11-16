@@ -23,3 +23,4 @@ urlpatterns = [
     path('academico/', include('academico.urls')),
     path('alunos/', include('alunos.urls')),
 ]
+
