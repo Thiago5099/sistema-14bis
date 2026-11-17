@@ -1,3 +1,17 @@
 from django.shortcuts import render
+from django.views.decorators.http import require_http_methods
 
-# Create your views here.
+# from django.contrib.auth.decorators import login_required
+
+
+@require_http_methods(["GET"])
+def login(request):
+    return render(request, "usuarios/login.html")
+
+@require_http_methods(["GET"])
+def esqueci_senha(request):
+    return render(request, "usuarios/esqueci-senha.html")
+
+@require_http_methods(["GET"])
+def alterar_senha(request):
+    return render(request, "usuarios/alterar-senha.html")
