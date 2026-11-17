@@ -28,7 +28,8 @@
           <h1 class="auth-title">Acesso ao Sistema</h1>
           <p class="auth-subtitle">Portal 14 Bis</p>
 
-          <form class="auth-card needs-validation" novalidate>
+          <form method="post" class="auth-card needs-validation" novalidate>
+            {% csrf_token %}
             <h2 class="auth-card-title">Para Professores e Administradores</h2>
             <p class="auth-card-hint">Entre com suas credenciais.</p>
 
@@ -36,7 +37,7 @@
               <label for="usuario" class="field-label">Usuário</label>
               <div class="input-icon">
                 <span class="icon icon-user field-icon" aria-hidden="true"></span>
-                <input type="text" id="usuario" name="usuario" class="form-control"
+                <input type="text" id="usuario" name="username" class="form-control"
                        placeholder="Digite seu usuário" autocomplete="username" required>
                 <div class="invalid-feedback">Informe seu usuário.</div>
               </div>
@@ -46,7 +47,7 @@
               <label for="senha" class="field-label">Senha</label>
               <div class="input-icon">
                 <span class="icon icon-lock field-icon" aria-hidden="true"></span>
-                <input type="password" id="senha" name="senha" class="form-control has-toggle"
+                <input type="password" id="senha" name="password" class="form-control has-toggle"
                        placeholder="Digite sua senha" autocomplete="current-password" required>
                 <button type="button" class="toggle-senha" data-toggle-senha="senha" aria-label="Mostrar senha">
                   <span class="icon icon-eye" aria-hidden="true"></span>

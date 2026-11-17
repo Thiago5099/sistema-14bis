@@ -35,15 +35,21 @@
     }
 
     form.addEventListener('submit', (evento) => {
-      evento.preventDefault();
       validarConfirmacao();
       form.classList.add('was-validated');
-      if (!form.checkValidity()) return;
 
-      // TODO: integrar com o back-end (login / envio de e-mail / troca de senha).
-      // Enquanto isso, só a tela de sucesso é exibida quando o formulário tem um modal.
+      // Formulário inválido: não envia
+      if (!form.checkValidity()) {
+        evento.preventDefault();
+        return;
+      }
+
+      // TODO: integrar com o back-end (envio de e-mail / troca de senha).
+      // Formulários com modal de sucesso só exibem o modal por enquanto.
+      // O login (sem modal) é enviado de verdade ao Django.
       const seletorModal = form.dataset.modalSucesso;
       if (seletorModal) {
+        evento.preventDefault();
         bootstrap.Modal.getOrCreateInstance(document.querySelector(seletorModal)).show();
       }
     });
