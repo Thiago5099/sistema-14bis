@@ -15,3 +15,7 @@ def esqueci_senha(request):
 @require_http_methods(["GET"])
 def alterar_senha(request):
     return render(request, "usuarios/alterar-senha.html")
+
+@require_http_methods(["GET"])
+def painel_admin(request):
+    return render(request, "usuarios/painel_admin.html")
