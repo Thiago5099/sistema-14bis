@@ -1,0 +1,162 @@
+/* ==========================================================================
+   SISTEMA 14BIS - ESTILOS COMPARTILHADOS DAS TELAS DE FORMULÁRIO
+   Usado por: Cadastro, Cadastrar Turma e Registrar Aula.
+   O cabeçalho e o menu lateral ficam em templates/base.html.
+   ========================================================================== */
+
+/* 1. VARIÁVEIS DE DESIGN SYSTEM */
+:root {
+    --primary-color: #2f4d3c;      /* Verde oliva oficial do 14Bis */
+    --primary-hover: #284133;      /* Verde mais escuro para o hover do botão */
+    --text-primary: #0e1b32;       /* Cor dos títulos e rótulos */
+    --text-secondary: #4b5563;     /* Cor dos subtítulos */
+    --border-color: #d1d5db;       /* Cinza padrão de bordas */
+    --cancel-border: #c0c0c0;      /* Borda do botão Cancelar */
+    --required-color: #b91c1c;     /* Vermelho do asterisco */
+    --bg-body: #ffffff;            /* Fundo da tela */
+    --divider-color: #f3f4f6;      /* Linha fina embaixo do subtítulo */
+    --font-main: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;  /* Fonte principal do sistema */
+}
+
+/* 2. RESET GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+}
+
+/* 3. ÁREA PRINCIPAL (MAIN) */
+main {
+    width: 100%;
+    max-width: 830px;
+    margin: 0;
+    padding: 21px 26px 48px;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.75px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 15.7px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    padding-bottom: 22px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--divider-color);
+}
+
+/* 4. ESTRUTURA DOS CAMPOS */
+.form-group {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 15.2px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.required {
+    color: var(--required-color);
+}
+
+/* 5. ESTILIZAÇÃO DE INPUTS E SELECTS */
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Foco: borda verde, sem contorno grosso (ajuste pedido pelo P.O.) */
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="date"]:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: none;
+}
+
+/* Seta customizada para o menu suspenso (select) */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 17px center;
+    background-size: 20px;
+    padding-right: 48px;
+}
+
+/* 6. BOTÕES DE AÇÃO */
+.button-group {
+    display: flex;
+    justify-content: flex-end; /* Botões à direita */
+    gap: 29px;
+    margin-top: 69px;
+}
+
+.btn {
+    height: 49px;
+    padding: 0 32px;
+    font-size: 16.3px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel {
+    background-color: #ffffff;
+    border: 1px solid var(--cancel-border);
+    color: var(--text-primary);
+}
+
+.btn-cancel:hover {
+    background-color: #f9fafb;
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    border: none;
+    color: #ffffff;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* 7. TELAS PEQUENAS */
+@media (max-width: 480px) {
+    .button-group {
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 0 20px;
+    }
+}

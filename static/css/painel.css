@@ -1,0 +1,373 @@
+/* =====================================================
+   14BIS - estilo.css (compartilhado)
+   Usado por: bemvindoprofessor.html e dashboard-admin.html
+   Cada página tem uma classe no <body>: "professor" ou "admin"
+   ===================================================== */
+
+/* ---------- Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-claro: #e9f1ea;
+    --verde-borda: #d3e3d6;
+    --verde-icone: #1f4d36;
+    /* cor dos ícones das ações rápidas */
+    --card-stat: #e8edf2;
+    /* só admin */
+    --texto: #1a1a2e;
+    --texto-suave: #6b7280;
+    /* só admin */
+    --linha: #9a9a9a;
+    --topbar-h: 64px;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #fff;
+    color: var(--texto);
+}
+
+/* ---------- Topbar (comum) ---------- */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topbar-h);
+    background: #fff;
+    border-bottom: 1px solid var(--linha);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 24px;
+    z-index: 30;
+}
+
+/* ---------- Botão hambúrguer (comum) ---------- */
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0;
+    outline: none;
+}
+
+.menu-btn:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.menu-btn span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #111;
+    border-radius: 2px;
+}
+
+/* ---------- Logo (comum) ---------- */
+.logo {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    color: #000;
+    line-height: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+.logo-num {
+    font-size: 42px;
+    letter-spacing: -2px;
+}
+
+.logo-txt {
+    font-size: 30px;
+    margin-left: 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+}
+
+/* ---------- Dropdown (comum) ---------- */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    /* espaço entre o ícone e a palavra */
+    padding: 10px 20px;
+    font-size: 15px;
+    color: #000;
+}
+
+/* Ícones do menu: pretos, como no protótipo */
+.dropdown-item .material-symbols-outlined {
+    font-size: 22px;
+    color: #000;
+}
+
+.dropdown-menu {
+    min-width: 240px;
+    border: none;
+    border-radius: 0;
+    padding: 8px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    font-size: 15px;
+    color: #000;
+}
+
+.dropdown-item svg {
+    width: 22px;
+    height: 22px;
+    fill: #000;
+    flex-shrink: 0;
+}
+
+
+
+
+.dropdown-item:hover {
+    background: #f1f1f1;
+}
+
+.dropdown-item.active {
+    background: transparent;
+    color: var(--texto);
+    font-weight: 700;
+}
+
+/* ---------- Conteúdo (comum) ---------- */
+.content {
+    padding: calc(var(--topbar-h) + 16px) 16px 32px;
+    max-width: 520px;
+}
+
+.welcome {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ---------- Ações rápidas (comum) ---------- */
+.quick-actions {
+    margin-top: 14px;
+    padding: 0 12px 28px;
+    border-bottom: 1px solid #eee;
+}
+
+.quick-actions h2 {
+    font-size: 9px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.action-card {
+    width: 94px;
+    height: 94px;
+    background: var(--verde-claro);
+    border: 1px solid var(--verde-borda);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--texto);
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.action-card span:not(.material-symbols-outlined) {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
+    color: var(--texto);
+}
+
+/* Ícones: SVG próprio ou Material Symbols (fonte do Google) */
+.action-card svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--verde-icone);
+    color: var(--verde-icone);
+}
+
+.material-symbols-outlined {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--verde-icone);
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+}
+
+/* Moldura retangular em volta do ícone (card Turma) */
+.icone-moldura {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5px 1px;
+    border: 3px solid var(--verde-icone);
+    /* espessura e cor da moldura */
+    border-radius: 6px;
+    /* cantos arredondados */
+}
+
+.icone-moldura .material-symbols-outlined {
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   SÓ DO PROFESSOR  (<body class="professor">)
+   ===================================================== */
+.professor .welcome {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   SÓ DO ADMINISTRADOR  (<body class="admin">)
+   ===================================================== */
+.admin .welcome {
+    margin-top: 2px;
+}
+
+.breadcrumb-txt {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 7px;
+    color: var(--texto-suave);
+    margin: 4px 0 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.stat-card {
+    background: var(--card-stat);
+    border-radius: 4px;
+    padding: 10px 6px;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 6px;
+    color: #333;
+}
+
+.stat-value {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   RESPONSIVO (um único bloco para cada tamanho)
+   ===================================================== */
+
+/* Telas maiores: escala os elementos para ficarem legíveis */
+@media (min-width: 600px) {
+
+    /* comum */
+    .content {
+        max-width: 760px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .welcome {
+        font-size: 22px;
+    }
+
+    .quick-actions h2 {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    /* só admin */
+    .breadcrumb-txt {
+        font-size: 13px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .stats {
+        gap: 14px;
+    }
+
+    .stat-card {
+        height: 84px;
+        gap: 6px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+
+    /* comum */
+    .topbar {
+        gap: 20px;
+        padding: 0 16px;
+    }
+
+    /* só admin: 2 cards por linha */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        height: 76px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+}

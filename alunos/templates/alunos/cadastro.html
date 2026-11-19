@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+    Tela de cadastro de pessoas do Sistema 14 Bis.
+
+    O formulário permite realizar três tipos de cadastro:
+    - Aluno: apresenta os dados acadêmicos.
+    - Professor: apresenta o CANAC e os dados de acesso.
+    - Administrador: apresenta o e-mail e os dados de acesso.
+
+    O arquivo Cadastro.js controla a exibição dos campos
+    conforme o tipo de cadastro selecionado, verifica
+    se os campos de senha e confirmação possuem o mesmo valor,
+    aplica a máscara do CPF e permite somente números no CANAC.
+
+    Integração com o Django:
+    - cursos: opções de cursos disponíveis para alunos.
+    - turmas: opções de turmas disponíveis para alunos.
+
+    As opções de cursos e turmas estão provisoriamente
+    definidas no HTML. Na integração, poderão ser fornecidas
+    pela view responsável pela renderização da página.
+{% endcomment %}
+
+{% block title %}Cadastro{% endblock %}
+
+{% block extra_css %}
+    {# Estilos compartilhados pelas telas de formulário (a fonte Inter vem do base.html). #}
+    <link rel="stylesheet" href="{% static 'css/Formulario.css' %}">
+{% endblock %}
+
+{# Tela do administrador: usa o menu lateral de administrador. #}
+{% block sidebar %}{% include "includes/sidebar_admin.html" %}{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Cadastro</h1>
+        <p class="subtitle">Adicione um novo cadastro ao sistema</p>
+
+        <form action="" method="POST">
+
+            {# Proteção CSRF necessária para o envio do formulário pelo Django. #}
+            {% csrf_token %}
+
+            {# Campos comuns a todos os tipos de cadastro. #}
+            <div class="form-group">
+                <label for="tipo">
+                    Tipo de Cadastro <span class="required">*</span>
+                </label>
+
+                <select id="tipo" name="tipo" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="aluno">Aluno</option>
+                    <option value="professor">Professor</option>
+                    <option value="administrador">Administrador</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nome">
+                    Nome Completo <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cpf">
+                    CPF <span class="required">*</span>
+                </label>
+
+                {# O JavaScript aplica a máscara 000.000.000-00 (14 caracteres). #}
+                <input
+                    type="text"
+                    id="cpf"
+                    name="cpf"
+                    inputmode="numeric"
+                    minlength="14"
+                    maxlength="14"
+                    pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+                    title="O CPF deve ter 11 números (formato 000.000.000-00)."
+                    placeholder="000.000.000-00"
+                    required
+                >
+            </div>
+
+            {% comment %}
+                Campos exclusivos do cadastro de alunos.
+                O JavaScript controla sua exibição e habilitação.
+            {% endcomment %}
+            <div id="campos-aluno" hidden>
+
+                <div class="form-group">
+                    <label for="matricula">
+                        Matrícula <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="matricula"
+                        name="matricula"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="curso">
+                        Curso <span class="required">*</span>
+                    </label>
+
+                    {# Opções provisórias até a integração com os dados do Django. #}
+                    <select id="curso" name="curso" required>
+                        <option value="" disabled selected>Selecione</option>
+                        <option value="1">Piloto Privado</option>
+                        <option value="2">Comissário de Voo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="turma">
+                        Turma <span class="required">*</span>
+                    </label>
+
+                    {# As opções poderão ser relacionadas ao curso selecionado. #}
+                    <select id="turma" name="turma" required>
+                        <option value="" disabled selected>Selecione</option>
+                        <option value="1">Turma 1</option>
+                        <option value="2">Turma 2</option>
+                    </select>
+                </div>
+
+            </div>
+
+            {% comment %}
+                Campos exclusivos do cadastro de professores.
+                O CANAC é obrigatório e aceita somente números.
+                Professores não possuem e-mail.
+            {% endcomment %}
+            <div id="campos-professor" hidden>
+
+                <div class="form-group">
+                    <label for="canac">
+                        CANAC <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="canac"
+                        name="canac"
+                        inputmode="numeric"
+                        pattern="\d+"
+                        title="O CANAC deve ter somente números."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prof-usuario">
+                        Nome de Usuário <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="prof-usuario"
+                        name="usuario"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prof-senha">
+                        Senha <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        id="prof-senha"
+                        name="senha"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prof-confirmar-senha">
+                        Confirmar Senha <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        id="prof-confirmar-senha"
+                        name="confirmar_senha"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            {% comment %}
+                Campos exclusivos do cadastro de administradores.
+                Além dos dados de acesso, o administrador informa o e-mail.
+
+                Professor e administrador usam os mesmos valores de name
+                (usuario, senha e confirmar_senha). Somente o grupo exibido
+                fica habilitado, então apenas ele é enviado no formulário.
+            {% endcomment %}
+            <div id="campos-administrador" hidden>
+
+                <div class="form-group">
+                    <label for="adm-usuario">
+                        Nome de Usuário <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="adm-usuario"
+                        name="usuario"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adm-email">
+                        E-mail <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="adm-email"
+                        name="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adm-senha">
+                        Senha <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        id="adm-senha"
+                        name="senha"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adm-confirmar-senha">
+                        Confirmar Senha <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        id="adm-confirmar-senha"
+                        name="confirmar_senha"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            {# Ações disponíveis para o formulário. #}
+            <div class="button-group">
+
+                <button type="button" class="btn btn-cancel">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-submit">
+                    Salvar Cadastro
+                </button>
+
+            </div>
+
+        </form>
+    </main>
+{% endblock %}
+
+{% block extra_js %}
+    {# Carrega o JavaScript responsável pelas funcionalidades desta tela. #}
+    <script src="{% static 'js/Cadastro.js' %}" defer></script>
+{% endblock %}

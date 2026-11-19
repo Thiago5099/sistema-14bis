@@ -20,7 +20,7 @@ def _url_inicio():
     Ajuste o nome da rota se o painel do professor tiver outro nome.
     """
     try:
-        return reverse("professores:painel")
+        return reverse("professores:painel-professor")
     except NoReverseMatch:
         return "/"
 
@@ -72,3 +72,17 @@ def aula_registrada(request):
         "url_inicio": _url_inicio(),
     }
     return render(request, "diario/aula_registrada.html", contexto)
+
+
+# @login_required
+@require_http_methods(["GET"])
+def registrar_aula(request):
+    """Tela Registrar Aula (por enquanto só exibe o template)."""
+    return render(request, "diario/registrar_aula.html")
+
+
+# @login_required
+@require_http_methods(["GET"])
+def historico(request):
+    """Tela Histórico de Aulas (por enquanto só exibe o template)."""
+    return render(request, "diario/historico.html")

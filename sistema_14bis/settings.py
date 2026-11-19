@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',       # mantém o usuário logado
     'django.contrib.messages',       # avisos na tela ("Salvo com sucesso!")
     'django.contrib.staticfiles',    # CSS, JavaScript e imagens
+    'django_extensions',             # Extenções do django / python manage.py show_urls (rotas do sitema)
 
     # Apps do nosso projeto
     'usuarios',      # login, senha, perfil
@@ -211,6 +212,9 @@ STATIC_URL = 'static/'
 # Pasta static/ da raiz, onde guardamos css/, js/ e img/
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+# Pasta static/ da raiz, onde guardamos css/, js/ e img/
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
 
 # ---------------------------------------------------------------------
 # E-MAIL
@@ -235,4 +239,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 
 # Para onde vai o usuário logo depois de fazer login
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = '/diario/registrar-aula/'

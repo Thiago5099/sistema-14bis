@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14BIS - Dashboard Administração</title>
+
+    <!-- Bootstrap 5 (CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones Material Symbols (Google) -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <!-- CSS compartilhado (depois do Bootstrap, para poder sobrescrever) -->
+    <link rel="stylesheet" href="{% static 'css/painel.css' %}">
+</head>
+
+<body class="admin">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+        <!-- Dropdown simples do Bootstrap: o botão é o hambúrguer -->
+        <div class="dropdown">
+            <button class="menu-btn" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                data-bs-offset="12,18" aria-expanded="false" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li><a class="dropdown-item active" href="dashboard-admin.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>Início</a></li>
+                <li><a class="dropdown-item" href="cadastro.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">person</span>Cadastro</a></li>
+                <li><a class="dropdown-item" href="turmas.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>Turmas</a></li>
+                <li><a class="dropdown-item" href="cursos.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">school</span>Cursos</a></li>
+                <li><a class="dropdown-item" href="relatorios.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">description</span>Relatórios</a></li>
+                <li><a class="dropdown-item" href="usuarios.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">group</span>Usuários</a></li>
+                <li><a class="dropdown-item" href="editar-cursos.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">school</span>Editar Cursos</a></li>
+                <li><a class="dropdown-item" href="editar-perfil.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Editar
+                        Perfil</a></li>
+                <li><a class="dropdown-item" href="historico.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">history</span>Histórico de Aulas</a>
+                </li>
+                <li><a class="dropdown-item" href="login.html">
+                        <span class="material-symbols-outlined" aria-hidden="true">logout</span>Sair</a></li>
+            </ul>
+        </div>
+
+        <div class="logo" aria-label="14BIS"><span class="logo-num">14</span><span class="logo-txt">BIS</span></div>
+    </header>
+
+    <!-- Conteúdo -->
+    <main class="content">
+        <p class="breadcrumb-txt">Dashboard – Administração</p>
+        <h1 class="welcome">Bem-vindo, Administrador!</h1>
+        <p class="subtitle">Acompanhe as principais informações da instituição.</p>
+
+        <!-- Cards de estatísticas -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-label">Alunos Matriculados</span>
+                <strong class="stat-value" data-valor="120">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Corpo Docente Ativo</span>
+                <strong class="stat-value" data-valor="18">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Cursos Oferecidos</span>
+                <strong class="stat-value" data-valor="6">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Turmas em Andamento</span>
+                <strong class="stat-value" data-valor="14">0</strong>
+            </div>
+        </section>
+
+        <!-- Ações rápidas -->
+        <section class="quick-actions">
+            <h2>Ações rápidas</h2>
+            <div class="actions">
+                <a class="action-card" href="cadastrar-aluno.html">
+                    <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                    <span>Cadastrar<br>Aluno</span>
+                </a>
+                <a class="action-card" href="professor.html">
+                    <svg viewBox="0 0 530 424" aria-hidden="true">
+                        <path
+                            d="M0 392 L0 405 L3 413 L8 419 L18 423 L245 423 L256 419 L261 413 L264 405 L263 384 L257 361 L248 343 L233 324 L219 312 L198 300 L180 294 L156 291 L108 291 L90 293 L71 298 L49 309 L31 324 L16 343 L10 354 L4 370Z M123 106 L103 111 L91 117 L79 126 L68 138 L56 162 L53 176 L53 194 L57 211 L64 226 L73 238 L85 249 L103 259 L112 262 L123 264 L141 264 L161 259 L173 253 L185 244 L196 232 L208 208 L211 194 L211 176 L207 159 L200 144 L191 132 L179 121 L161 111 L152 108 L141 106Z M146 17 L140 25 L133 43 L132 78 L161 82 L184 92 L186 52 L476 52 L477 290 L424 291 L422 255 L419 249 L413 243 L405 239 L343 238 L336 239 L328 243 L322 249 L319 255 L317 291 L236 292 L247 300 L263 317 L272 330 L279 344 L477 344 L496 340 L507 334 L516 326 L524 314 L529 297 L529 46 L522 26 L509 11 L497 4 L482 0 L179 0 L160 6Z" />
+                    </svg>
+                    <span>Professor</span>
+                </a>
+
+                <a class="action-card" href="curso.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 5.5c2.7-.9 5.6-.7 8.2.8v12.7c-2.6-1.4-5.5-1.6-8.2-.7z" />
+                        <path d="M21 5.5c-2.7-.9-5.6-.7-8.2.8v12.7c2.6-1.4 5.5-1.6 8.2-.7z" />
+                    </svg>
+                    <span>Curso</span>
+                </a>
+
+                <!-- ícone próprio (SVG): retângulo com três pessoas -->
+                <a class="action-card" href="turma.html">
+                    <svg viewBox="0 0 527 423" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M16 30 L5 50 L0 71 L0 351 L3 366 L10 383 L17 393 L30 406 L47 416 L71 422 L455 422 L467 420 L487 412 L496 406 L510 392 L521 372 L526 351 L526 71 L523 56 L516 39 L510 30 L492 13 L479 6 L455 0 L70 0 L55 3 L39 10 L30 16Z M56 63 L63 56 L73 52 L453 52 L464 57 L470 63 L474 72 L474 349 L470 359 L461 367 L453 370 L73 370 L62 365 L57 360 L52 350 L52 72Z M171 291 L171 299 L173 306 L179 313 L186 316 L340 316 L347 313 L351 309 L355 299 L353 281 L343 261 L326 246 L318 242 L304 238 L222 238 L208 242 L194 250 L183 261 L175 275Z M255 106 L244 109 L234 114 L221 127 L216 135 L212 146 L211 166 L218 185 L231 200 L243 207 L253 210 L273 210 L289 204 L296 199 L306 188 L314 171 L315 150 L309 133 L302 123 L293 115 L276 107Z M327 216 L347 227 L362 241 L371 254 L380 277 L431 276 L438 273 L443 268 L446 262 L447 250 L441 233 L432 222 L421 215 L404 211 L344 211 L333 213Z M81 265 L88 273 L100 277 L146 277 L150 264 L156 252 L164 241 L179 227 L199 216 L193 213 L182 211 L122 211 L105 215 L90 226 L82 239 L79 250 L79 258Z M374 106 L358 113 L348 124 L343 137 L343 153 L345 160 L351 170 L361 179 L375 184 L388 184 L402 179 L413 169 L420 154 L420 137 L415 124 L404 112 L389 106Z M137 106 L125 110 L111 124 L106 136 L106 153 L111 166 L121 177 L128 181 L138 184 L151 184 L165 179 L175 170 L180 162 L183 153 L183 137 L178 124 L168 113 L152 106Z" />
+                    </svg>
+                    <span>Turma</span>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap 5 (JS) - não precisa de jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Seu JS -->
+    <script src="{% static 'js/painel.js' %}"></script>
+</body>
+
+</html>

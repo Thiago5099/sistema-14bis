@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+    Tela de cadastro de turmas do Sistema 14 Bis.
+
+    Permite informar os dados necessários para cadastrar
+    uma nova turma vinculada a um curso.
+
+    Campos do formulário:
+    - Curso: curso ao qual a turma pertence.
+    - Turma: identificação da turma.
+    - Período: horário ou modalidade de funcionamento.
+    - Ano: ano letivo da turma.
+
+    Integração com o Django:
+    - cursos: opções de cursos que poderão ser disponibilizadas
+      pela view responsável pela renderização da página.
+
+    As opções atuais são provisórias e estão definidas no HTML.
+{% endcomment %}
+
+{% block title %}Cadastrar Turma{% endblock %}
+
+{% block extra_css %}
+    {# Estilos compartilhados pelas telas de formulário (a fonte Inter vem do base.html). #}
+    <link rel="stylesheet" href="{% static 'css/Formulario.css' %}">
+{% endblock %}
+
+{# Tela do administrador: usa o menu lateral de administrador. #}
+{% block sidebar %}{% include "includes/sidebar_admin.html" %}{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Cadastrar Turma</h1>
+        <p class="subtitle">Adicione uma nova turma ao sistema</p>
+
+        <form action="" method="POST">
+
+            {# Proteção CSRF necessária para o envio do formulário pelo Django. #}
+            {% csrf_token %}
+
+            {# Seleção do curso ao qual a turma será vinculada. #}
+            <div class="form-group">
+                <label for="curso">
+                    Curso <span class="required">*</span>
+                </label>
+
+                {# Opções provisórias até a integração com os dados do Django. #}
+                <select id="curso" name="curso" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="1">Piloto Privado</option>
+                    <option value="2">Comissário de Voo</option>
+                </select>
+            </div>
+
+            {# Identificação da nova turma. #}
+            <div class="form-group">
+                <label for="turma">
+                    Turma <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="turma"
+                    name="turma"
+                    required
+                >
+            </div>
+
+            {# Período de funcionamento da turma. #}
+            <div class="form-group">
+                <label for="periodo">
+                    Período <span class="required">*</span>
+                </label>
+
+                <select id="periodo" name="periodo" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="noite">Noite</option>
+                    <option value="sabado">Sábado</option>
+                </select>
+            </div>
+
+            {# Ano letivo correspondente à turma cadastrada. #}
+            <div class="form-group">
+                <label for="ano">
+                    Ano <span class="required">*</span>
+                </label>
+
+                <select id="ano" name="ano" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+
+            {# Ações disponíveis para o formulário. #}
+            <div class="button-group">
+
+                <button type="button" class="btn btn-cancel">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-submit">
+                    Salvar Turma
+                </button>
+
+            </div>
+
+        </form>
+    </main>
+{% endblock %}
