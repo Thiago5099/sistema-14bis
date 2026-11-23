@@ -209,12 +209,9 @@ USE_TZ = True
 # Endereço pelo qual o navegador pede esses arquivos
 STATIC_URL = 'static/'
 
-# Pasta static/ da raiz, onde guardamos css/, js/ e img/
-STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # Pasta static/ da raiz, onde guardamos css/, js/ e img/
 STATICFILES_DIRS = [BASE_DIR / 'static']
-
 
 # ---------------------------------------------------------------------
 # E-MAIL
@@ -236,7 +233,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Para onde o Django manda quem tenta abrir uma página protegida
 # sem estar logado. 'login' é o NOME de uma rota, que será criada
 # no urls.py.
-LOGIN_URL = 'login'
+LOGIN_URL = 'usuarios:login'
 
 # Para onde vai o usuário logo depois de fazer login
 LOGIN_REDIRECT_URL = '/diario/registrar-aula/'

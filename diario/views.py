@@ -1,13 +1,10 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.urls import NoReverseMatch, reverse
 from django.views.decorators.http import require_http_methods
 
 from . import services
-
-# from django.contrib.auth.decorators import login_required
-# Ative o @login_required nas views abaixo quando o login do app `usuarios`
-# estiver configurado (LOGIN_URL no settings.py).
 
 # Chave da sessão usada para levar a contagem até a tela "Aula registrada"
 # enquanto os dados são mockados.
@@ -25,7 +22,7 @@ def _url_inicio():
         return "/"
 
 
-# @login_required
+@login_required
 @require_http_methods(["GET", "POST"])
 def registrar_presenca(request):
     """Tela Registrar presença dos alunos (dados mockados)."""
@@ -56,7 +53,7 @@ def registrar_presenca(request):
     return render(request, "diario/registrar_presenca.html", contexto)
 
 
-# @login_required
+@login_required
 @require_http_methods(["GET"])
 def aula_registrada(request):
     """Tela "Aula registrada com sucesso!" (dados mockados)."""
@@ -74,14 +71,14 @@ def aula_registrada(request):
     return render(request, "diario/aula_registrada.html", contexto)
 
 
-# @login_required
+@login_required
 @require_http_methods(["GET"])
 def registrar_aula(request):
     """Tela Registrar Aula (por enquanto só exibe o template)."""
     return render(request, "diario/registrar_aula.html")
 
 
-# @login_required
+@login_required
 @require_http_methods(["GET"])
 def historico(request):
     """Tela Histórico de Aulas (por enquanto só exibe o template)."""
