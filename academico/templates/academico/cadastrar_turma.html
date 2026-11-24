@@ -8,13 +8,13 @@
     uma nova turma vinculada a um curso.
 
     Campos do formulário:
-    - Curso: curso ao qual a turma pertence.
-    - Turma: identificação da turma.
-    - Período: horário ou modalidade de funcionamento.
-    - Ano: ano letivo da turma.
+- Curso: curso ao qual a turma pertence.
+- Turma: identificação da turma.
+- Período: horário ou modalidade de funcionamento.
+- Ano: ano letivo da turma.
 
     Integração com o Django:
-    - cursos: opções de cursos que poderão ser disponibilizadas
+- cursos: opções de cursos que poderão ser disponibilizadas
       pela view responsável pela renderização da página.
 
     As opções atuais são provisórias e estão definidas no HTML.
@@ -27,8 +27,10 @@
     <link rel="stylesheet" href="{% static 'css/Formulario.css' %}">
 {% endblock %}
 
-{# Tela do administrador: usa o menu lateral de administrador. #}
-{% block sidebar %}{% include "includes/sidebar_admin.html" %}{% endblock %}
+{# Tela do administrador: usa o cabeçalho com menu do administrador. #}
+{% block cabecalho %}
+    {% include "includes/cabecalho.html" with menu_template="includes/menu_admin.html" %}
+{% endblock %}
 
 {% block content %}
     <main>
@@ -97,9 +99,9 @@
             {# Ações disponíveis para o formulário. #}
             <div class="button-group">
 
-                <button type="button" class="btn btn-cancel">
+                <a class="btn btn-cancel" href="{% url 'usuarios:painel-admin' %}">
                     Cancelar
-                </button>
+                </a>
 
                 <button type="submit" class="btn btn-submit">
                     Salvar Turma

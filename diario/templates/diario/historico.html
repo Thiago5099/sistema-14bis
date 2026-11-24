@@ -1,35 +1,18 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>14 BIS - Histórico de Aulas</title>
-  
-  <!-- Bootstrap 4.6 CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-  <!-- Bootstrap Icons -->
+
+{% block title %}Histórico de Aulas{% endblock %}
+
+{% block extra_css %}
+  <!-- Bootstrap Icons (usado nos filtros e botões desta tela) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <!-- Fonte Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  
-  <!-- CSS do Projeto na estrutura oficial static/css/ -->
+  <!-- Peso 900 da fonte Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+  <!-- CSS específico do Histórico de Aulas -->
   <link rel="stylesheet" href="{% static 'css/HistoricoAulas.css' %}">
-</head>
-<body>
+{% endblock %}
 
-  <!-- Barra Superior (Header) -->  
-  <header class="topbar">
-    <div class="container-fluid d-flex align-items-center px-4">
-      <button class="btn-menu mr-4" type="button" aria-label="Menu">
-        <i class="bi bi-list"></i>
-      </button>
-      <div class="logo-14bis">
-        <span class="logo-num">14</span><span class="logo-text">BIS</span>
-      </div>
-    </div>
-  </header>
-
+{% block content %}
   <!-- Conteúdo Principal com Rolagem Lateral Acessível -->
   <main class="main-content container-fluid px-4 py-4">
     <div class="content-wrapper">
@@ -109,11 +92,11 @@
 
           <!-- Botões Buscar e Limpar -->
           <div class="col-12 col-md-4 mb-3 d-flex">
-            <button type="submit" class="btn btn-buscar flex-grow-1 mr-2">
-              <i class="bi bi-search mr-2"></i> Buscar
+            <button type="submit" class="btn btn-buscar flex-grow-1 me-2">
+              <i class="bi bi-search me-2"></i> Buscar
             </button>
             <button type="button" id="btnLimpar" class="btn btn-limpar" title="Resetar todos os filtros">
-              <i class="bi bi-arrow-counterclockwise mr-1"></i> Limpar
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Limpar
             </button>
           </div>
         </div>
@@ -153,10 +136,8 @@
 
     </div>
   </main>
+{% endblock %}
 
-  <!-- Scripts na estrutura oficial static/js/ -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}
   <script src="{% static 'js/HistoricoAulas.js' %}"></script>
-</body>
-</html>
+{% endblock %}

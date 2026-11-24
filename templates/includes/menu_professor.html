@@ -1,0 +1,39 @@
+{# Itens do menu suspenso do Professor (padrão do templates/base.html). #}
+{# A classe "active" destaca em negrito o item da rota atual verificada via request.resolver_match.view_name. #}
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'professores:painel-professor' %}active{% endif %}" href="{% url 'professores:painel-professor' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        Início
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'diario:registrar_aula' %}active{% endif %}" href="{% url 'diario:registrar_aula' %}">
+        <svg viewBox="0 0 1600 1600" aria-hidden="true">
+            <path d="M323 196 L297 222 L282 244 L267 280 L264 303 L262 709 L264 1280 L267 1317 L271 1333 L288 1365 L301 1382 L327 1406 L365 1428 L385 1434 L416 1437 L515 1439 L1209 1439 L1299 1437 L1326 1432 L1334 1420 L1336 1409 L1336 1280 L1331 1258 L1323 1251 L1311 1246 L1298 1246 L1286 1251 L1271 1268 L1270 1364 L1268 1372 L462 1372 L404 1370 L374 1358 L362 1349 L348 1334 L333 1304 L329 1272 L334 1245 L348 1219 L369 1199 L400 1183 L1316 1178 L1331 1166 L1337 1158 L1336 224 L1334 181 L1329 170 L1321 165 L1298 162 L1199 160 L437 161 L392 163 L373 168 L350 178Z" />
+        </svg>
+        Registrar Aula
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'diario:registrar_presenca' %}active{% endif %}" href="{% url 'diario:registrar_presenca' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">how_to_reg</span>
+        Registrar Presença
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'diario:historico' %}active{% endif %}" href="{% url 'diario:historico' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">history</span>
+        Histórico de Aulas
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="{% url 'usuarios:login' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        Sair
+    </a>
+</li>

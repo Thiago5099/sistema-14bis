@@ -1,0 +1,82 @@
+{# Itens do menu suspenso do Administrador (usado por templates/includes/cabecalho.html). #}
+{# A classe "active" deixa em negrito o item correspondente à rota atual em request.resolver_match.view_name. #}
+{# Os itens com href="#" ainda não possuem tela/rota criada no back-end; trocar por {% url 'app:nome' %} quando forem desenvolvidos. #}
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'usuarios:painel-admin' %}active{% endif %}" href="{% url 'usuarios:painel-admin' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        Início
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'alunos:cadastro' %}active{% endif %}" href="{% url 'alunos:cadastro' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+        Cadastro
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'academico:cadastrar_turma' %}active{% endif %}" href="{% url 'academico:cadastrar_turma' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+        Cadastrar Turma
+    </a>
+</li>
+
+{# Telas futuras do Administrador (aguardando criação no back-end) #}
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+        Turmas
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">school</span>
+        Cursos
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">description</span>
+        Relatórios
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">group</span>
+        Usuários
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">school</span>
+        Editar Cursos
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="#">
+        <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+        Editar Perfil
+    </a>
+</li>
+
+{# Telas já existentes no módulo diário e saída #}
+<li>
+    <a class="dropdown-item {% if request.resolver_match.view_name == 'diario:historico' %}active{% endif %}" href="{% url 'diario:historico' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">history</span>
+        Histórico de Aulas
+    </a>
+</li>
+
+<li>
+    <a class="dropdown-item" href="{% url 'usuarios:login' %}">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        Sair
+    </a>
+</li>

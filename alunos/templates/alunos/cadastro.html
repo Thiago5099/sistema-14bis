@@ -5,9 +5,9 @@
     Tela de cadastro de pessoas do Sistema 14 Bis.
 
     O formulário permite realizar três tipos de cadastro:
-    - Aluno: apresenta os dados acadêmicos.
-    - Professor: apresenta o CANAC e os dados de acesso.
-    - Administrador: apresenta o e-mail e os dados de acesso.
+- Aluno: apresenta os dados acadêmicos.
+- Professor: apresenta o CANAC e os dados de acesso.
+- Administrador: apresenta o e-mail e os dados de acesso.
 
     O arquivo Cadastro.js controla a exibição dos campos
     conforme o tipo de cadastro selecionado, verifica
@@ -15,8 +15,8 @@
     aplica a máscara do CPF e permite somente números no CANAC.
 
     Integração com o Django:
-    - cursos: opções de cursos disponíveis para alunos.
-    - turmas: opções de turmas disponíveis para alunos.
+- cursos: opções de cursos disponíveis para alunos.
+- turmas: opções de turmas disponíveis para alunos.
 
     As opções de cursos e turmas estão provisoriamente
     definidas no HTML. Na integração, poderão ser fornecidas
@@ -30,8 +30,10 @@
     <link rel="stylesheet" href="{% static 'css/Formulario.css' %}">
 {% endblock %}
 
-{# Tela do administrador: usa o menu lateral de administrador. #}
-{% block sidebar %}{% include "includes/sidebar_admin.html" %}{% endblock %}
+{# Tela do administrador: utiliza o cabeçalho compartilhado. #}
+{% block cabecalho %}
+    {% include "includes/cabecalho.html" with menu_template="includes/menu_admin.html" %}
+{% endblock %}
 
 {% block content %}
     <main>
@@ -274,9 +276,9 @@
             {# Ações disponíveis para o formulário. #}
             <div class="button-group">
 
-                <button type="button" class="btn btn-cancel">
+                <a class="btn btn-cancel" href="{% url 'usuarios:painel-admin' %}">
                     Cancelar
-                </button>
+                </a>
 
                 <button type="submit" class="btn btn-submit">
                     Salvar Cadastro

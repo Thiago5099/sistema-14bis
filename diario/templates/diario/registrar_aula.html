@@ -8,11 +8,11 @@
     várias turmas.
 
     Funcionalidades:
-    - Selecionar o curso da aula.
-    - Selecionar a disciplina ministrada.
-    - Vincular uma ou várias turmas à mesma aula.
-    - Informar a data da aula.
-    - Descrever o conteúdo ministrado.
+- Selecionar o curso da aula.
+- Selecionar a disciplina ministrada.
+- Vincular uma ou várias turmas à mesma aula.
+- Informar a data da aula.
+- Descrever o conteúdo ministrado.
 
     O arquivo RegistrarAula.js permite adicionar e remover
     campos de seleção de turmas dinamicamente e limita o ano
@@ -22,9 +22,9 @@
     permitindo enviar várias turmas no mesmo formulário.
 
     Integração com o Django:
-    - cursos: opções de cursos disponíveis.
-    - disciplinas: opções de disciplinas disponíveis.
-    - turmas: opções de turmas disponíveis.
+- cursos: opções de cursos disponíveis.
+- disciplinas: opções de disciplinas disponíveis.
+- turmas: opções de turmas disponíveis.
 
     As opções atuais são provisórias e estão definidas no HTML.
 {% endcomment %}
@@ -153,9 +153,9 @@
             {# Ações disponíveis para o formulário. #}
             <div class="button-group">
 
-                <button type="button" class="btn btn-cancel">
+                <a class="btn btn-cancel" href="{% url 'professores:painel-professor' %}">
                     Cancelar
-                </button>
+                </a>
 
                 <button type="submit" class="btn btn-submit">
                     Salvar Aula

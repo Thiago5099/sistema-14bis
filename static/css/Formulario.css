@@ -118,7 +118,11 @@ select {
     margin-top: 69px;
 }
 
-.btn {
+.button-group .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     height: 49px;
     padding: 0 32px;
     font-size: 16.3px;
@@ -130,24 +134,30 @@ select {
     transition: background-color 0.2s;
 }
 
-.btn-cancel {
+.button-group .btn-cancel {
     background-color: #ffffff;
     border: 1px solid var(--cancel-border);
     color: var(--text-primary);
 }
 
-.btn-cancel:hover {
+.button-group .btn-cancel:hover,
+.button-group .btn-cancel:focus {
     background-color: #f9fafb;
+    border-color: var(--cancel-border);
+    color: var(--text-primary);
 }
 
-.btn-submit {
+.button-group .btn-submit {
     background-color: var(--primary-color);
     border: none;
     color: #ffffff;
 }
 
-.btn-submit:hover {
+.button-group .btn-submit:hover,
+.button-group .btn-submit:focus {
     background-color: var(--primary-hover);
+    border: none;
+    color: #ffffff;
 }
 
 /* 7. TELAS PEQUENAS */
@@ -156,7 +166,7 @@ select {
         gap: 12px;
     }
 
-    .btn {
+    .button-group .btn {
         padding: 0 20px;
     }
 }

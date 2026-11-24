@@ -1,6 +1,6 @@
 /* =====================================================
-   14BIS - estilo.css (compartilhado)
-   Usado por: bemvindoprofessor.html e dashboard-admin.html
+   14BIS - painel.css (compartilhado)
+   Usado por: painel_professor.html e painel_admin.html
    Cada página tem uma classe no <body>: "professor" ou "admin"
    ===================================================== */
 
@@ -21,7 +21,6 @@
     --texto: #1a1a2e;
     --texto-suave: #6b7280;
     /* só admin */
-    --linha: #9a9a9a;
     --topbar-h: 64px;
 }
 
@@ -29,121 +28,6 @@ body {
     font-family: 'Roboto', Arial, sans-serif;
     background: #fff;
     color: var(--texto);
-}
-
-/* ---------- Topbar (comum) ---------- */
-.topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--topbar-h);
-    background: #fff;
-    border-bottom: 1px solid var(--linha);
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 0 24px;
-    z-index: 30;
-}
-
-/* ---------- Botão hambúrguer (comum) ---------- */
-.menu-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    width: 32px;
-    height: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 4px 0;
-    outline: none;
-}
-
-.menu-btn:focus {
-    outline: none;
-    box-shadow: none;
-}
-
-.menu-btn span {
-    display: block;
-    height: 3px;
-    width: 100%;
-    background: #111;
-    border-radius: 2px;
-}
-
-/* ---------- Logo (comum) ---------- */
-.logo {
-    font-family: 'Impact', 'Arial Black', sans-serif;
-    color: #000;
-    line-height: 1;
-    display: flex;
-    align-items: flex-end;
-}
-
-.logo-num {
-    font-size: 42px;
-    letter-spacing: -2px;
-}
-
-.logo-txt {
-    font-size: 30px;
-    margin-left: 4px;
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-}
-
-/* ---------- Dropdown (comum) ---------- */
-.dropdown-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    /* espaço entre o ícone e a palavra */
-    padding: 10px 20px;
-    font-size: 15px;
-    color: #000;
-}
-
-/* Ícones do menu: pretos, como no protótipo */
-.dropdown-item .material-symbols-outlined {
-    font-size: 22px;
-    color: #000;
-}
-
-.dropdown-menu {
-    min-width: 240px;
-    border: none;
-    border-radius: 0;
-    padding: 8px 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
-}
-
-.dropdown-item {
-    padding: 10px 20px;
-    font-size: 15px;
-    color: #000;
-}
-
-.dropdown-item svg {
-    width: 22px;
-    height: 22px;
-    fill: #000;
-    flex-shrink: 0;
-}
-
-
-
-
-.dropdown-item:hover {
-    background: #f1f1f1;
-}
-
-.dropdown-item.active {
-    background: transparent;
-    color: var(--texto);
-    font-weight: 700;
 }
 
 /* ---------- Conteúdo (comum) ---------- */
@@ -347,12 +231,6 @@ body {
 
 /* Celulares */
 @media (max-width: 480px) {
-
-    /* comum */
-    .topbar {
-        gap: 20px;
-        padding: 0 16px;
-    }
 
     /* só admin: 2 cards por linha */
     .stats {

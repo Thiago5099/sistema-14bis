@@ -7,74 +7,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>14BIS - Início</title>
 
-    <!-- Bootstrap 5 (CSS) -->
+    <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Fonte Roboto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones Material Symbols -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-    <!-- CSS compartilhado (depois do Bootstrap, para poder sobrescrever) -->
+    <!-- CSS original do painel -->
     <link rel="stylesheet" href="{% static 'css/painel.css' %}">
+
+    <!-- CSS do cabeçalho compartilhado -->
+    <link rel="stylesheet" href="{% static 'css/Cabecalho.css' %}">
 </head>
 
 <body class="professor">
 
-    <!-- Topbar -->
-    <header class="topbar">
+    <!-- Cabeçalho compartilhado: menu do professor -->
+    {% include "includes/cabecalho.html" with menu_template="includes/menu_professor.html" %}
 
-        <!-- Dropdown simples do Bootstrap: o botão é o hambúrguer -->
-        <div class="dropdown">
-            <button class="menu-btn" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown"
-                data-bs-offset="12,18" aria-expanded="false" aria-label="Abrir menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                <li><a class="dropdown-item active" href="bemvindoprofessor.html">
-                        <span class="material-symbols-outlined" aria-hidden="true">home</span>Início</a></li>
-                <li><a class="dropdown-item" href="registrar-aula.html">
-                        <svg viewBox="0 0 1600 1600" aria-hidden="true">
-                            <path
-                                d="M323 196 L297 222 L282 244 L267 280 L264 303 L262 709 L264 1280 L267 1317 L271 1333 L288 1365 L301 1382 L327 1406 L365 1428 L385 1434 L416 1437 L515 1439 L1209 1439 L1299 1437 L1326 1432 L1334 1420 L1336 1409 L1336 1280 L1331 1258 L1323 1251 L1311 1246 L1298 1246 L1286 1251 L1271 1268 L1270 1364 L1268 1372 L462 1372 L404 1370 L374 1358 L362 1349 L348 1334 L333 1304 L329 1272 L334 1245 L348 1219 L369 1199 L400 1183 L1316 1178 L1331 1166 L1337 1158 L1336 224 L1334 181 L1329 170 L1321 165 L1298 162 L1199 160 L437 161 L392 163 L373 168 L350 178Z" />
-                        </svg>Registrar Aula</a></li>
-                <li><a class="dropdown-item" href="login.html">
-                        <span class="material-symbols-outlined" aria-hidden="true">logout</span>Sair</a></li>
-            </ul>
-        </div>
-
-        <div class="logo" aria-label="14BIS"><span class="logo-num">14</span><span class="logo-txt">BIS</span></div>
-    </header>
-
-    <!-- Conteúdo -->
+    <!-- Conteúdo original do professor -->
     <main class="content">
+
         <h1 class="welcome">Bem-vindo, Professor!</h1>
 
         <section class="quick-actions">
             <h2>Ações rápidas</h2>
+
             <div class="actions">
-                <a class="action-card" href="registrar-aula.html">
+
+                <a class="action-card" href="{% url 'diario:registrar_aula' %}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 16v2h12v-2H6z" />
                     </svg>
                     <span>Registrar<br>Aula</span>
                 </a>
-                <a class="action-card" href="historico.html">
+
+                <a class="action-card" href="{% url 'diario:historico' %}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z" />
                     </svg>
                     <span>Histórico<br>de Aulas</span>
                 </a>
+
             </div>
         </section>
+
     </main>
 
-    <!-- Bootstrap 5 (JS) - não precisa de jQuery -->
+    <!-- Bootstrap 5 JS: funcionamento do dropdown -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Seu JS -->
+    <!-- JavaScript original do painel -->
     <script src="{% static 'js/painel.js' %}"></script>
-</body>
 
+</body>
 </html>
