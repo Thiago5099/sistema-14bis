@@ -236,4 +236,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'usuarios:login'
 
 # Para onde vai o usuário logo depois de fazer login
-LOGIN_REDIRECT_URL = '/diario/registrar-aula/'
+LOGIN_REDIRECT_URL = '/professores/painel_professor/'
