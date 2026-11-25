@@ -1,6 +1,6 @@
 {# Itens do menu suspenso do Administrador (usado por templates/includes/cabecalho.html). #}
-{# A classe "active" deixa em negrito o item correspondente à rota atual em request.resolver_match.view_name. #}
-{# Os itens com href="#" ainda não possuem tela/rota criada no back-end; trocar por {% url 'app:nome' %} quando forem desenvolvidos. #}
+{# A classe "active" destaca em negrito o item correspondente à rota atual em request.resolver_match.view_name. #}
+{# Os itens com href="#" ainda não possuem rota criada no back-end; trocar por {% url 'app:nome' %} quando forem desenvolvidos. #}
 
 <li>
     <a class="dropdown-item {% if request.resolver_match.view_name == 'usuarios:painel-admin' %}active{% endif %}" href="{% url 'usuarios:painel-admin' %}">
@@ -19,18 +19,11 @@
 <li>
     <a class="dropdown-item {% if request.resolver_match.view_name == 'academico:cadastrar_turma' %}active{% endif %}" href="{% url 'academico:cadastrar_turma' %}">
         <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
-        Cadastrar Turma
-    </a>
-</li>
-
-{# Telas futuras do Administrador (aguardando criação no back-end) #}
-<li>
-    <a class="dropdown-item" href="#">
-        <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
         Turmas
     </a>
 </li>
 
+{# Telas futuras do Administrador (aguardando criação no back-end) #}
 <li>
     <a class="dropdown-item" href="#">
         <span class="material-symbols-outlined" aria-hidden="true">school</span>

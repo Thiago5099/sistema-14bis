@@ -59,7 +59,7 @@
           </table>
         </div>
 
-        <a class="rp-btn rp-btn--voltar" href="{{ url_voltar }}">
+        <a class="rp-btn rp-btn--voltar" href="{% if url_voltar %}{{ url_voltar }}{% else %}{% url 'diario:registrar_aula' %}{% endif %}">
           <img src="{% static 'img/RegistrarPresenca/icone-seta-voltar.svg' %}" alt="" width="16" height="16">
           Voltar
         </a>

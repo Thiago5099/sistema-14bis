@@ -44,7 +44,7 @@
             Selecione o curso, turma e a disciplina da aula que será registrada.
         </p>
 
-        <form action="" method="POST">
+        <form id="form-registrar-aula" action="" method="POST" data-next-url="{% url 'diario:registrar_presenca' %}">
 
             {# Proteção CSRF necessária para o envio do formulário pelo Django. #}
             {% csrf_token %}
@@ -170,4 +170,12 @@
 {% block extra_js %}
     {# Carrega o JavaScript responsável pelas funcionalidades desta tela. #}
     <script src="{% static 'js/RegistrarAula.js' %}" defer></script>
+
+    {# Redirecionamento provisório de front-end após validar os campos (remover quando o POST do back-end estiver ativo). #}
+    <script>
+        document.getElementById("form-registrar-aula").addEventListener("submit", function (event) {
+            event.preventDefault();
+            window.location.href = this.dataset.nextUrl;
+        });
+    </script>
 {% endblock %}
